@@ -20,14 +20,14 @@ function powerParts(k) {
 }
 
 export function depthLabel(k) {
-  if (k <= 0) return 'Το σύμπαν όπως το γνωρίζουμε: φως που ταξιδεύει έως 13,8 δισεκατομμύρια χρόνια.';
+  if (k <= 0) return 'Αφετηρία του στατικού μοντέλου: βάθος ίσο με το ορατό σύμπαν, όσο διανύει το φως σε 13,8 δισεκατομμύρια χρόνια.';
   const { exponent, mantissa } = powerParts(k);
   const size = exponent < 4 ? grouped(10 ** k) : `${mantissa === 1 ? '' : mantissa + ' × '}10${superscript(exponent)}`;
   return `Ένα σύμπαν ${size} φορές βαθύτερο, με άστρα που λάμπουν για πάντα.`;
 }
 
 export function depthValueText(k) {
-  if (k <= 0) return 'Το σημερινό ορατό σύμπαν';
+  if (k <= 0) return 'Αφετηρία: βάθος ίσο με το ορατό σύμπαν';
   const { exponent, mantissa } = powerParts(k);
   const size = exponent < 4 ? grouped(10 ** k) : `${mantissa === 1 ? '' : mantissa + ' επί '}10 στην ${exponent}η`;
   return `${size} φορές βαθύτερο`;
