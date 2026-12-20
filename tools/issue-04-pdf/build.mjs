@@ -35,10 +35,11 @@ const EDITION = {
 // One line per PDF version, newest first. Add a line whenever the PDF is rebuilt with changed content.
 const CHANGELOG = `1.1 · ${EDITION.date}: διορθώσεις μετά από στοχευμένο έλεγχο ακρίβειας. Olbers και ακτινοβολία υποβάθρου, `
   + 'Torricelli και Guericke, πείραμα Lamoreaux και ενέργεια του κενού, Φλωρεντία 1299 και χειρόγραφο Bakhshālī, '
-  + 'διάρκειες του έργου του Cage, νέες πηγές. 1.0 · 20.12.2026: πρώτη έκδοση.';
+  + 'διάρκειες του έργου του Cage, νέες πηγές. Νέο εξώφυλλο. 1.0 · 20.12.2026: πρώτη έκδοση.';
 
-// Replace this note once the final illustrations are in assets/ (then rebuild the PDF).
-const ILLUSTRATION_NOTE = 'Προσωρινές εικόνες. Η τελική εικονογράφηση θα αντικαταστήσει τα αρχεία πριν από τη δημοσίευση. '
+// Update this note once the final article illustrations are in assets/issue-04/ (then rebuild the PDF).
+const ILLUSTRATION_NOTE = 'Το εξώφυλλο είναι η τελική εικόνα του τεύχους. Οι εικόνες των άρθρων είναι ακόμη προσωρινές '
+  + 'και θα αντικατασταθούν από την τελική εικονογράφηση. '
   + 'Οι εικόνες είναι εικαστικές αποδόσεις, όχι επιστημονικές απεικονίσεις.';
 
 const SLUGS = ['night-sky', 'horror-vacui', 'quantum-vacuum', 'zero', 'silence', 'something-rather-than-nothing'];
