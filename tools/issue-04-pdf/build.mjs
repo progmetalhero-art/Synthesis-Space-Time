@@ -24,6 +24,7 @@ const PRINT_PATH = '/__issue-04-print.html';
 // Edition details printed on the colophon and the closing page.
 const EDITION = {
   issue: '04',
+  editor: 'Χρήστος Νιδέλκος',
   title: 'Τι είναι το «τίποτα»;',
   version: '1.0',
   date: '21.12.2026',
@@ -262,7 +263,7 @@ function articlePages(article, index, model, withMarkers) {
     + `<div class="opener-shade"></div><p class="opener-number">${number}</p>`
     + `<div class="opener-text"><p class="opener-label">${escapeHtml(article.label)}</p>`
     + `<h2>${escapeHtml(article.title)}</h2><p class="opener-lead">${escapeHtml(article.lead)}</p></div>`
-    + `<div class="opener-foot"><span>ΧΡΗΣΤΟΣ Ν. · ${EDITION.date}</span>`
+    + `<div class="opener-foot"><span>${caps(EDITION.editor)} · ${EDITION.date}</span>`
     + `<span>ΤΕΥΧΟΣ ${EDITION.issue} / ΑΡΘΡΟ ${number} · ${escapeHtml(article.minutes)}</span></div></section>`
     + `<article class="article article-${number}">${body}${sourcesBlock(article, prefix)}</article>`;
 }
@@ -282,8 +283,8 @@ function contentsPage(issue, articles, pages) {
 function colophonPage() {
   const rows = [
     ['ΕΚΔΟΣΗ', `Ψηφιακό περιοδικό επιστήμης, φιλοσοφίας και τέχνης. ${EDITION.place}. Έκδοση PDF ${EDITION.version} · ${EDITION.date}.`],
-    ['ΣΥΝΤΑΞΗ', 'Χρήστος Ν.'],
-    ['ΔΗΜΙΟΥΡΓΙΑ', 'Εκδοτική κατεύθυνση: Χρήστος Ν. Σύνταξη προσχεδίου, βιβλιογραφική έρευνα και σελιδοποίηση με υποστήριξη '
+    ['ΔΗΜΙΟΥΡΓΟΣ ΚΑΙ ΕΚΔΟΤΗΣ ΤΗΣ ΣΕΙΡΑΣ', EDITION.editor],
+    ['ΔΗΜΙΟΥΡΓΙΑ', `Ιδέα, πλαίσιο και εκδοτική κατεύθυνση: ${EDITION.editor}. Έρευνα, προσχέδια και σελιδοποίηση με εργαλεία `
       + 'τεχνητής νοημοσύνης. Οι πηγές ελέγχθηκαν online στις 20.12.2026. Δεν έχει προηγηθεί ανεξάρτητη επιστημονική επιμέλεια.'],
     ['ΕΠΙΣΗΜΗ ΕΚΔΟΣΗ', `Το παρόν είναι η έκδοση PDF ${EDITION.version} του τεύχους. Η web έκδοση, με τις διαδραστικές στάσεις, `
       + `βρίσκεται στο ${EDITION.site}. Διορθώσεις και αναθεωρήσεις δημοσιεύονται εκεί.`],
@@ -291,7 +292,7 @@ function colophonPage() {
     ['ΕΠΙΣΤΗΜΗ ΚΑΙ ΕΡΜΗΝΕΙΑ', 'Σε κάθε άρθρο, τα επιστημονικά δεδομένα διαχωρίζονται από τη φιλοσοφική ανάγνωση και τις ελεύθερες '
       + 'υποθέσεις. Οι αριθμοί σε αγκύλες παραπέμπουν στις πηγές στο τέλος κάθε άρθρου.'],
     ['ΔΙΑΔΡΑΣΤΙΚΕΣ ΣΤΑΣΕΙΣ', 'Οι τρεις διαδραστικές στάσεις της web έκδοσης εμφανίζονται εδώ ως στιγμιότυπα και πίνακες.'],
-    ['ΔΙΚΑΙΩΜΑΤΑ', '© 2026 Χρήστος Ν. / Synthesis. Επιτρέπεται η προσωπική, μη εμπορική ανάγνωση και η παράθεση σύντομων '
+    ['ΔΙΚΑΙΩΜΑΤΑ', `© 2026 ${EDITION.editor} / Synthesis. ` + 'Επιτρέπεται η προσωπική, μη εμπορική ανάγνωση και η παράθεση σύντομων '
       + 'αποσπασμάτων με σαφή αναφορά στο Synthesis και ενεργό σύνδεσμο προς την αρχική δημοσίευση. Δεν επιτρέπεται χωρίς '
       + 'προηγούμενη άδεια η πλήρης αναδημοσίευση, η εμπορική εκμετάλλευση, η μαζική αντιγραφή, η πώληση, η παραποίηση ή η '
       + 'παρουσίαση του υλικού ως έργου τρίτου.'],
@@ -325,7 +326,7 @@ function closingPage(issue) {
     + `<h2>${escapeHtml(words.join(' '))} <em>${escapeHtml(last)}</em></h2>`
     + '<p>Κάθε κείμενο ξεκίνησε από κάτι που έμοιαζε άδειο και βρήκε μέσα του κάτι. '
     + 'Η συζήτηση και τα επόμενα τεύχη συνεχίζονται στο site του Synthesis.</p>'
-    + `<p class="closing-foot">© 2026 ΧΡΗΣΤΟΣ Ν. / SYNTHESIS · ΕΚΔΟΣΗ PDF ${EDITION.version}<br>`
+    + `<p class="closing-foot">© 2026 ${caps(EDITION.editor)} / SYNTHESIS · ΕΚΔΟΣΗ PDF ${EDITION.version}<br>`
     + `Η ΕΠΙΣΗΜΗ ΕΚΔΟΣΗ ΒΡΙΣΚΕΤΑΙ ΣΤΟ ${caps(EDITION.site)}</p></section>`;
 }
 
@@ -344,7 +345,7 @@ function compose(issue, articles, model, { pages = {}, withMarkers = false } = {
   const css = readFileSync(join(HERE, 'print.css'), 'utf8');
   return `<!doctype html><html lang="el"><head><meta charset="utf-8">`
     + `<title>Synthesis — Τεύχος ${EDITION.issue}: ${escapeHtml(EDITION.title)}</title>`
-    + `<meta name="author" content="Χρήστος Ν."><meta name="subject" content="${escapeHtml(issue.heroCopy)}">`
+    + `<meta name="author" content="${EDITION.editor}"><meta name="subject" content="${escapeHtml(issue.heroCopy)}">`
     + `<style>${css}\n${pageRules(articles)}</style></head><body>`
     + `<section class="cover"><img src="${issue.cover}" alt="${escapeHtml(issue.coverAlt)}"></section>`
     + colophonPage()
