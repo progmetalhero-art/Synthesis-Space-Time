@@ -90,7 +90,7 @@ export function nightMessage(placeKey, dayOfYear) {
   return `${name}, ${date}: ημέρα ${formatDuration(minutes)}, νύχτα ${formatDuration(1440 - minutes)}.`;
 }
 
-// Movement lengths from the descriptions of the 1952 premiere.
+// Movement lengths of the Woodstock score as reconstructed by David Tudor (30″, 2′23″, 1′40″).
 export const MOVEMENTS = [30, 143, 100];
 export const TOTAL = MOVEMENTS.reduce((a, b) => a + b, 0);
 const ROMAN = ['I', 'II', 'III'];

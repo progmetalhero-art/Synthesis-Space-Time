@@ -1,0 +1,158 @@
+/* A5 print layout for the PDF edition of Synthesis issue 04 (used by build.mjs). */
+
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 800; src: url("/assets/fonts/eb-garamond-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 800; src: url("/assets/fonts/eb-garamond-greek-wght-normal.woff2") format("woff2"); unicode-range: U+0370-03FF; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 800; src: url("/assets/fonts/eb-garamond-greek-ext-wght-normal.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400 800; src: url("/assets/fonts/eb-garamond-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400 800; src: url("/assets/fonts/eb-garamond-greek-wght-italic.woff2") format("woff2"); unicode-range: U+0370-03FF; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400 800; src: url("/assets/fonts/eb-garamond-greek-ext-wght-italic.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+@font-face { font-family: Manrope; font-style: normal; font-weight: 200 800; src: url("/assets/fonts/manrope-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: Manrope; font-style: normal; font-weight: 200 800; src: url("/assets/fonts/manrope-greek-wght-normal.woff2") format("woff2"); unicode-range: U+0370-03FF; }
+/* Transliterations (ā ī ś ū ṣ): tiny subsets of the same fonts, kept with the PDF tool. */
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 800; src: url("/tools/issue-04-pdf/fonts/eb-garamond-translit-normal.woff2") format("woff2"); unicode-range: U+0100-024F,U+1E00-1EFF; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400 800; src: url("/tools/issue-04-pdf/fonts/eb-garamond-translit-italic.woff2") format("woff2"); unicode-range: U+0100-024F,U+1E00-1EFF; }
+@font-face { font-family: Manrope; font-style: normal; font-weight: 200 800; src: url("/tools/issue-04-pdf/fonts/manrope-translit.woff2") format("woff2"); unicode-range: U+0100-024F,U+1E00-1EFF; }
+
+:root {
+  --paper: #f6f3ec;
+  --ink: #23262b;
+  --muted: #7a7a78;
+  --rule: #d9d3c7;
+  --accent: #5d4d8c;
+  --night: #0b0e15;
+  --night-ink: #ece6f7;
+  --void: #c9bfe6;
+  --serif: "EB Garamond", Georgia, serif;
+  --sans: Manrope, "Helvetica Neue", Arial, sans-serif;
+}
+
+@page {
+  size: 148mm 210mm;
+  margin: 17mm 15mm 19mm;
+  background: #f6f3ec;
+  @top-right { content: ""; font: 500 5.6pt/1 Manrope, "Helvetica Neue", Arial, sans-serif; letter-spacing: .16em; color: #9a978f; vertical-align: bottom; padding-bottom: 5mm; }
+  @bottom-left { content: "SYNTHESIS"; font: 700 5.6pt/1 Manrope, "Helvetica Neue", Arial, sans-serif; letter-spacing: .22em; color: #5d4d8c; vertical-align: top; padding-top: 6mm; }
+  @bottom-center { content: counter(page); font: 500 7pt/1 Manrope, "Helvetica Neue", Arial, sans-serif; color: #23262b; vertical-align: top; padding-top: 6mm; }
+  @bottom-right { content: "ΤΕΥΧΟΣ 04"; font: 500 5.6pt/1 Manrope, "Helvetica Neue", Arial, sans-serif; letter-spacing: .18em; color: #9a978f; vertical-align: top; padding-top: 6mm; }
+}
+@page full { margin: 0; background: #0b0e15; @top-right { content: none; } @bottom-left { content: none; } @bottom-center { content: none; } @bottom-right { content: none; } }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: var(--ink); font: 400 10.1pt/1.5 var(--serif); font-kerning: normal; font-variant-ligatures: common-ligatures; }
+h1, h2, h3, h4, p, ol, figure { margin: 0; }
+a { color: inherit; text-decoration: none; }
+em { font-style: italic; }
+img { display: block; }
+
+.page-marker { position: absolute; top: 0; left: 0; font: 6pt/1 var(--sans); color: #e00; }
+
+.kicker { font: 700 6pt/1.4 var(--sans); letter-spacing: .2em; color: var(--accent); margin-bottom: 4mm; }
+
+/* Full-bleed pages: cover, openers, closing ------------------------------------------------ */
+.cover, .opener, .closing { page: full; position: relative; width: 148mm; height: 210mm; overflow: hidden; break-inside: avoid; }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+
+.opener { background: var(--night); color: var(--night-ink); }
+.opener-image { position: absolute; inset: 0 0 auto 0; width: 100%; height: 128mm; object-fit: cover; }
+.opener-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,14,21,.15) 0, rgba(11,14,21,.05) 38mm, rgba(11,14,21,.55) 88mm, var(--night) 127mm); }
+.opener-number { position: absolute; top: 13mm; left: 12mm; font: italic 400 62pt/1 var(--serif); color: var(--void); }
+.opener-text { position: absolute; left: 12mm; right: 14mm; bottom: 27mm; }
+.opener-label { font: 700 5.8pt/1.5 var(--sans); letter-spacing: .2em; color: var(--void); margin-bottom: 5mm; }
+.opener h2 { font: 400 22pt/1.12 var(--serif); color: #fff; margin-bottom: 5mm; text-wrap: balance; }
+.opener-lead { font: italic 400 10.3pt/1.45 var(--serif); color: #d6d1e3; }
+.opener-foot { position: absolute; left: 12mm; right: 12mm; bottom: 11mm; display: flex; justify-content: space-between; padding-top: 3.2mm; border-top: .3pt solid rgba(236,230,247,.25); font: 500 5.4pt/1 var(--sans); letter-spacing: .16em; color: #a9a3b9; }
+
+.closing { background: radial-gradient(circle at 50% 38%, #1a1830 0, var(--night) 62%); color: var(--night-ink); text-align: center; padding: 58mm 18mm 0; }
+.closing .kicker { color: var(--void); margin-bottom: 9mm; }
+.closing h2 { font: 400 25pt/1.2 var(--serif); color: #fff; margin-bottom: 18mm; }
+.closing h2 em { display: block; color: var(--void); }
+.closing p { font: italic 400 10pt/1.55 var(--serif); color: #cfc9dc; }
+.closing .closing-foot { position: absolute; left: 0; right: 0; bottom: 14mm; font: 500 5pt/2 var(--sans); font-style: normal; letter-spacing: .18em; color: #8e889f; }
+
+/* Front matter ----------------------------------------------------------------------------- */
+.colophon { break-after: page; font-family: var(--sans); }
+.colophon .wordmark { font: 400 15pt/1 var(--serif); letter-spacing: .32em; margin-bottom: 3mm; }
+.colophon-title { font: italic 400 12pt/1.3 var(--serif); color: var(--accent); margin-bottom: 7mm; }
+.colophon h3 { font: 700 5.4pt/1.4 var(--sans); letter-spacing: .2em; color: var(--accent); margin: 3.4mm 0 .8mm; }
+.colophon p:not(.wordmark):not(.colophon-title) { font: 400 6.9pt/1.5 var(--sans); color: #3b3e42; }
+
+.contents { page: contents; break-after: page; }
+.contents h1 { font: 400 24pt/1.1 var(--serif); margin-bottom: 9mm; }
+.contents ol { list-style: none; padding: 0; }
+.contents li a { display: grid; grid-template-columns: 9mm 1fr 8mm; align-items: baseline; padding: 2.6mm 0; border-bottom: .3pt solid var(--rule); }
+.toc-number { font: italic 400 13pt/1 var(--serif); color: var(--accent); }
+.toc-title { font: 400 11pt/1.25 var(--serif); }
+.toc-title small { display: block; margin-top: 1.2mm; font: 600 5.2pt/1.4 var(--sans); letter-spacing: .16em; color: var(--muted); }
+.toc-page { font: 500 7.5pt/1 var(--sans); text-align: right; }
+
+/* Editorial and observations ---------------------------------------------------------------- */
+.editorial { page: editorial; position: relative; }
+.editorial h1, .observations h1 { font: 400 22pt/1.12 var(--serif); margin-bottom: 7mm; }
+.editorial p:not(.kicker):not(.signature) { text-align: justify; hyphens: auto; margin-bottom: 2.4mm; orphans: 2; widows: 2; }
+.signature { margin-top: 7mm; padding-top: 3mm; border-top: .3pt solid var(--rule); font: 500 6pt/1.7 var(--sans); letter-spacing: .14em; color: var(--muted); }
+.signature b { display: block; color: var(--ink); font-weight: 700; }
+
+.observations { page: observations; position: relative; }
+.obs-intro { font: italic 400 10pt/1.45 var(--serif); color: #4a4c50; margin-bottom: 6mm; }
+.observations ol { list-style: none; padding: 0; }
+.observations li { display: grid; grid-template-columns: 10mm 1fr; padding: 3mm 0; border-bottom: .3pt solid var(--rule); break-inside: avoid; }
+.obs-number { font: italic 400 14pt/1 var(--serif); color: var(--accent); }
+.observations h3 { font: 600 10.5pt/1.3 var(--serif); margin-bottom: 1mm; }
+.observations li p { font: 400 9.2pt/1.45 var(--serif); hyphens: auto; }
+
+/* Articles --------------------------------------------------------------------------------- */
+.article > p { text-align: justify; hyphens: auto; margin-bottom: 2.2mm; orphans: 2; widows: 2; }
+.article h2 { font: 500 13.5pt/1.2 var(--serif); margin: 7mm 0 3mm; break-after: avoid; break-inside: avoid; }
+.article h2::before { content: ""; display: block; width: 8mm; height: 1.1pt; background: var(--accent); margin-bottom: 3.5mm; }
+.article > h2:first-child { margin-top: 0; }
+.article a[href^="#"] { color: var(--accent); font-feature-settings: "lnum"; }
+
+.article blockquote { margin: 6mm 4mm; padding: 4mm 0; border-top: .3pt solid var(--rule); border-bottom: .3pt solid var(--rule); font: italic 400 13.5pt/1.35 var(--serif); color: var(--accent); text-align: center; break-inside: avoid; }
+
+.evidence-box { margin: 4.5mm 0; padding: 3.4mm 4mm; border-left: 1.6pt solid; font: 400 7.9pt/1.55 var(--sans); break-inside: avoid; }
+.evidence-box strong { display: block; margin-bottom: 1.4mm; font: 700 5.5pt/1.4 var(--sans); letter-spacing: .18em; }
+.evidence-box.science { background: #e7eef1; border-color: #3f7189; color: #26343b; }
+.evidence-box.science strong { color: #3f7189; }
+.evidence-box.philosophy { background: #f3eadb; border-color: #b07a35; color: #3d3226; }
+.evidence-box.philosophy strong { color: #9c6a2b; }
+.evidence-box.caution { background: #ece8f3; border-color: var(--accent); color: #302b3d; }
+.evidence-box.caution strong { color: var(--accent); }
+.evidence-box.limit { background: #e9ebe6; border-color: #5f6f5c; color: #2c3329; }
+.evidence-box.limit strong { color: #536250; }
+
+/* Interactive stops, printed -------------------------------------------------------------- */
+.lab { margin: 6mm 0; padding: 5mm; background: var(--night); color: var(--night-ink); font: 400 7.8pt/1.5 var(--sans); }
+.lab-index { font: 700 5.4pt/1.4 var(--sans); letter-spacing: .2em; color: var(--void); margin-bottom: 1.5mm; }
+.lab h3 { font: 400 15pt/1.15 var(--serif); color: #fff; margin-bottom: 2.5mm; }
+.lab-intro { margin-bottom: 3.5mm; color: #d7d1e4; }
+.lab-extra { margin-top: 3mm; color: #d7d1e4; }
+.lab-note { margin-top: 3mm; padding-top: 2.5mm; border-top: .3pt solid rgba(236,230,247,.2); font-size: 6.6pt; color: #9f99b0; }
+.sky { margin-bottom: 3mm; break-inside: avoid; }
+.sky img { width: 100%; height: auto; border: .3pt solid rgba(236,230,247,.18); }
+.sky figcaption { margin-top: 1.3mm; font-size: 6.9pt; color: #cfc9dc; }
+.sky figcaption b { color: var(--void); font-size: 5.4pt; letter-spacing: .16em; margin-right: 1.2mm; }
+.lab { break-inside: avoid; }
+.lab sup { font-size: .72em; line-height: 0; vertical-align: .45em; }
+
+.night-table { width: 100%; border-collapse: collapse; font: 500 7.4pt/1.3 var(--sans); font-variant-numeric: tabular-nums; }
+.night-table th, .night-table td { padding: 1.6mm 1.2mm; border-bottom: .3pt solid rgba(236,230,247,.16); text-align: right; }
+.night-table thead th { font: 700 5.3pt/1.3 var(--sans); letter-spacing: .14em; color: var(--void); text-align: center; }
+.night-table thead th:first-child, .night-table tbody th { text-align: left; }
+.night-table tr.sub td { font-size: 5.6pt; letter-spacing: .1em; color: #9f99b0; padding-top: .4mm; }
+.night-table tbody th { font-weight: 600; color: #fff; }
+.night-table tbody th span { font-weight: 400; color: #9f99b0; margin-left: 1mm; }
+.night-table td.polar { text-align: center; font-style: italic; color: var(--void); }
+
+.movements { display: flex; gap: 1.4mm; }
+.movements span { display: block; font-size: 6.4pt; color: #cfc9dc; }
+.movements i { display: block; height: 3mm; margin-bottom: 1.5mm; background: var(--void); opacity: .85; }
+.movements b { display: block; font: 700 5.2pt/1.4 var(--sans); letter-spacing: .16em; color: var(--void); }
+
+/* Sources ---------------------------------------------------------------------------------- */
+.sources { margin-top: 8mm; padding-top: 3.5mm; border-top: .3pt solid var(--rule); break-inside: auto; }
+.sources h4 { font: 700 5.6pt/1.4 var(--sans); letter-spacing: .2em; color: var(--accent); margin-bottom: 2.5mm; }
+.sources ol { list-style: none; padding: 0; }
+.sources li { display: grid; grid-template-columns: 5mm 1fr; margin-bottom: 1.8mm; font: 400 6.7pt/1.45 var(--sans); color: #3b3e42; break-inside: avoid; }
+.sources .n { color: var(--accent); font-weight: 700; }
+.sources .url { display: block; color: #8b877d; font-size: 6pt; overflow-wrap: anywhere; }
