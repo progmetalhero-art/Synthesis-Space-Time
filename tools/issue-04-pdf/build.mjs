@@ -26,11 +26,16 @@ const EDITION = {
   issue: '04',
   editor: 'Χρήστος Νιδέλκος',
   title: 'Τι είναι το «τίποτα»;',
-  version: '1.0',
+  version: '1.1',
   date: '21.12.2026',
   place: 'Λάρισα, Δεκέμβριος 2026',
   site: 'synthesis-space-time.progmetalhero.chatgpt.site',
 };
+
+// One line per PDF version, newest first. Add a line whenever the PDF is rebuilt with changed content.
+const CHANGELOG = `1.1 · ${EDITION.date}: διορθώσεις μετά από στοχευμένο έλεγχο ακρίβειας. Olbers και ακτινοβολία υποβάθρου, `
+  + 'Torricelli και Guericke, πείραμα Lamoreaux και ενέργεια του κενού, Φλωρεντία 1299 και χειρόγραφο Bakhshālī, '
+  + 'διάρκειες του έργου του Cage, νέες πηγές. 1.0 · 20.12.2026: πρώτη έκδοση.';
 
 // Replace this note once the final illustrations are in assets/ (then rebuild the PDF).
 const ILLUSTRATION_NOTE = 'Προσωρινές εικόνες. Η τελική εικονογράφηση θα αντικαταστήσει τα αρχεία πριν από τη δημοσίευση. '
@@ -198,7 +203,7 @@ const withSup = html => html.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,
 
 function olbersLab(lab, model) {
   const skies = lab.skies.map(sky => {
-    const label = sky.depth === 0 ? 'ΣΗΜΕΡΑ' : `ΒΑΘΟΣ ×10<sup>${sky.depth}</sup>`;
+    const label = sky.depth === 0 ? 'ΒΑΘΟΣ ×1' : `ΒΑΘΟΣ ×10<sup>${sky.depth}</sup>`;
     const caption = withSup(escapeHtml(model.olbersMessage(sky.depth)));
     return `<figure class="sky"><img src="${sky.image}" alt=""><figcaption><b>${label}</b> ${caption}</figcaption></figure>`;
   }).join('');
@@ -285,7 +290,9 @@ function colophonPage() {
     ['ΕΚΔΟΣΗ', `Ψηφιακό περιοδικό επιστήμης, φιλοσοφίας και τέχνης. ${EDITION.place}. Έκδοση PDF ${EDITION.version} · ${EDITION.date}.`],
     ['ΔΗΜΙΟΥΡΓΟΣ ΚΑΙ ΕΚΔΟΤΗΣ ΤΗΣ ΣΕΙΡΑΣ', EDITION.editor],
     ['ΔΗΜΙΟΥΡΓΙΑ', `Ιδέα, πλαίσιο και εκδοτική κατεύθυνση: ${EDITION.editor}. Έρευνα, προσχέδια και σελιδοποίηση με εργαλεία `
-      + 'τεχνητής νοημοσύνης. Οι πηγές ελέγχθηκαν online στις 20.12.2026. Δεν έχει προηγηθεί ανεξάρτητη επιστημονική επιμέλεια.'],
+      + 'τεχνητής νοημοσύνης. Οι πηγές ελέγχθηκαν online στις 20.12.2026. Ακολούθησε στοχευμένος εξωτερικός έλεγχος ακρίβειας. '
+      + 'Πλήρης ανεξάρτητη επιστημονική επιμέλεια δεν έχει γίνει ακόμη.'],
+    ['ΙΣΤΟΡΙΚΟ ΑΛΛΑΓΩΝ', CHANGELOG],
     ['ΕΠΙΣΗΜΗ ΕΚΔΟΣΗ', `Το παρόν είναι η έκδοση PDF ${EDITION.version} του τεύχους. Η web έκδοση, με τις διαδραστικές στάσεις, `
       + `βρίσκεται στο ${EDITION.site}. Διορθώσεις και αναθεωρήσεις δημοσιεύονται εκεί.`],
     ['ΕΞΩΦΥΛΛΟ ΚΑΙ ΕΙΚΟΝΟΓΡΑΦΗΣΗ', ILLUSTRATION_NOTE],

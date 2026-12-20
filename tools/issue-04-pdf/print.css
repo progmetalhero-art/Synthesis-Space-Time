@@ -150,9 +150,9 @@ img { display: block; }
 .movements b { display: block; font: 700 5.2pt/1.4 var(--sans); letter-spacing: .16em; color: var(--void); }
 
 /* Sources ---------------------------------------------------------------------------------- */
-.sources { margin-top: 8mm; padding-top: 3.5mm; border-top: .3pt solid var(--rule); break-inside: auto; }
-.sources h4 { font: 700 5.6pt/1.4 var(--sans); letter-spacing: .2em; color: var(--accent); margin-bottom: 2.5mm; }
+.sources { margin-top: 5mm; padding-top: 3mm; border-top: .3pt solid var(--rule); break-inside: auto; }
+.sources h4 { font: 700 5.6pt/1.4 var(--sans); letter-spacing: .2em; color: var(--accent); margin-bottom: 2mm; }
 .sources ol { list-style: none; padding: 0; }
-.sources li { display: grid; grid-template-columns: 5mm 1fr; margin-bottom: 1.8mm; font: 400 6.7pt/1.45 var(--sans); color: #3b3e42; break-inside: avoid; }
+.sources li { display: grid; grid-template-columns: 5mm 1fr; margin-bottom: 1.2mm; font: 400 6.7pt/1.45 var(--sans); color: #3b3e42; break-inside: avoid; }
 .sources .n { color: var(--accent); font-weight: 700; }
 .sources .url { display: block; color: #8b877d; font-size: 6pt; overflow-wrap: anywhere; }
