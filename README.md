@@ -17,7 +17,7 @@
 
 ## Ζωντανή έκδοση
 
-[Διάβασε το Synthesis online](https://synthesis-space-time.progmetalhero.chatgpt.site)
+[Διάβασε το Synthesis online](https://synthesisjournal.gr)
 
 ## Δομή
 
@@ -53,9 +53,11 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## Δημοσίευση στο GitHub Pages
 
-Η διεύθυνση του GitHub Pages για αυτό το repository θα είναι:
+Το site δημοσιεύεται στο GitHub Pages με δική του διεύθυνση:
 
-**https://progmetalhero-art.github.io/Synthesis-Space-Time/**
+**https://synthesisjournal.gr/**
+
+Η διεύθυνση https://progmetalhero-art.github.io/Synthesis-Space-Time/ οδηγεί αυτόματα εκεί.
 
 Για την πρώτη ενεργοποίηση:
 
@@ -64,13 +66,19 @@ python3 -m http.server 8000 --bind 127.0.0.1
 3. Πρόσθεσε τις αλλαγές της έκδοσης στο `main`. Το workflow **Publish Synthesis to GitHub Pages** εκτελείται αυτόματα· παρακολούθησέ το από την καρτέλα **Actions**.
 4. Όταν ολοκληρωθεί η δημοσίευση, άνοιξε τη διεύθυνση παραπάνω. Η ίδια διεύθυνση θα εξυπηρετεί κάθε επόμενη έκδοση από το `main`.
 
+Η δική διεύθυνση `synthesisjournal.gr` (καταχωρητής: Papaki):
+
+- Στη ζώνη DNS: τέσσερις εγγραφές A για το `synthesisjournal.gr` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153), CNAME `www` → `progmetalhero-art.github.io.` και η εγγραφή TXT επαλήθευσης του GitHub. Οι εγγραφές του email (MX, SPF, DMARC κ.λπ.) μένουν όπως είναι.
+- Στο GitHub: επαλήθευση του domain στις ρυθμίσεις του λογαριασμού (Settings → Pages), και στο repository **Settings → Pages → Custom domain** `synthesisjournal.gr` με **Enforce HTTPS**.
+- Το workflow παίρνει τη διεύθυνση από το GitHub Pages, οπότε οι διευθύνσεις του RSS, του sitemap και των metadata αλλάζουν μόνες τους στο επόμενο deploy.
+
 Το workflow ελέγχει και προετοιμάζει έναν φάκελο `_site/`, με τις σελίδες, τα άρθρα, τα δύο PDF, τις εικόνες και τον τοπικό αναγνώστη. Στο παραγόμενο site προσαρμόζει τις διευθύνσεις του RSS, του sitemap και των metadata στο GitHub Pages και χρησιμοποιεί `.html` διαδρομές. Η πηγή και τα αρχικά PDF διατηρούνται αμετάβλητα από τη διαδικασία δημοσίευσης. Σε pull requests γίνονται έλεγχοι χωρίς δημοσίευση.
 
 Τοπικός έλεγχος της διαδικασίας:
 
 ```sh
 python3 -m unittest discover -s tests -p 'test_build_pages.py' -v
-python3 scripts/build_pages.py --base-url https://progmetalhero-art.github.io/Synthesis-Space-Time --output-dir _site
+python3 scripts/build_pages.py --base-url https://synthesisjournal.gr --output-dir _site
 ```
 
 Τα `.github/`, `.git/`, scripts, tests, README και αρχεία ρυθμίσεων δεν περιλαμβάνονται στο δημόσιο site. Οι άδειες των τοπικών βιβλιοθηκών και γραμματοσειρών παραμένουν μαζί με τα δημόσια assets.
