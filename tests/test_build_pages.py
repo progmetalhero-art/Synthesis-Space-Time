@@ -184,3 +184,43 @@ class NewsletterFormTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FeedTests(unittest.TestCase):
+    """The RSS feed lists every issue, newest first, with stable ids on the final domain."""
+
+    SITE = "https://synthesisjournal.gr"
+
+    MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+    def parse_date(self, value):
+        _, day, month, year, clock, zone = value.split()
+        self.assertEqual(zone, "GMT")
+        return (int(year), self.MONTHS.index(month) + 1, int(day), clock)
+
+    def test_feed_items_are_canonical_dated_and_ordered(self):
+        items = list(ElementTree.parse(REPOSITORY / "feed.xml").getroot().iter("item"))
+        self.assertGreaterEqual(len(items), 28)
+        html_paths = {path.relative_to(REPOSITORY).as_posix() for path in REPOSITORY.rglob("*.html")}
+        dates = []
+        for item in items:
+            link, guid = item.findtext("link"), item.find("guid")
+            with self.subTest(item=item.findtext("title")):
+                self.assertTrue(link.startswith(ORIGINAL + "/"), link)
+                # The builder keeps guids as written, so they must already be the published URL.
+                self.assertEqual(guid.text, builder.rewrite_url(link, self.SITE, html_paths))
+                self.assertEqual(guid.get("isPermaLink"), "true")
+                self.assertTrue(item.findtext("description"))
+                dates.append(self.parse_date(item.findtext("pubDate")))
+        self.assertEqual(dates, sorted(dates, reverse=True), "items must be newest first")
+        self.assertEqual(len({item.findtext("guid") for item in items}), len(items), "guids must be unique")
+
+    def test_every_issue_has_an_entry_with_its_pdf(self):
+        items = list(ElementTree.parse(REPOSITORY / "feed.xml").getroot().iter("item"))
+        enclosures = {item.find("enclosure").get("url"): item.find("enclosure") for item in items if item.find("enclosure") is not None}
+        for pdf in sorted((REPOSITORY / "issues").glob("synthesis-issue-*.pdf")):
+            with self.subTest(pdf=pdf.name):
+                enclosure = enclosures.get(f"{ORIGINAL}/issues/{pdf.name}")
+                self.assertIsNotNone(enclosure, "missing issue entry with PDF enclosure")
+                self.assertEqual(int(enclosure.get("length")), pdf.stat().st_size)
+                self.assertEqual(enclosure.get("type"), "application/pdf")
