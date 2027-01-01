@@ -380,6 +380,7 @@ footer .legal-links a:hover, footer .legal-links a[aria-current="page"] { color:
   .perspective-grid article { min-height: 300px; border-right: 0; border-bottom: 1px solid var(--line); }
   .perspective-grid article:last-child { border-bottom: 0; }
   footer { align-items: flex-start; flex-direction: column; }
+  footer .legal-links { justify-content: flex-start; gap: .8rem 1.2rem; }
 }
 
 @media (max-width: 520px) {
@@ -389,4 +390,41 @@ footer .legal-links a:hover, footer .legal-links a[aria-current="page"] { color:
   .question-list li { font-size: 1.8rem; }
   .dialogue, .time-field, .perspectives { padding-block: 6rem; }
   .lens-visual { min-height: 310px; }
+}
+
+/* Newsletter signup */
+.newsletter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: end; margin-block: 6rem; padding-top: 3.5rem; border-top: 1px solid var(--line); }
+.archive-page .archive-closing + .newsletter { margin-top: 0; }
+.newsletter-kicker { margin: 0 0 1.2rem; color: var(--amber); font-size: .7rem; font-weight: 700; letter-spacing: .18em; }
+.newsletter h2 { margin: 0; font: 500 clamp(2.3rem, 4.4vw, 3.8rem)/1.02 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+.newsletter-intro > p:last-child { margin: 1.2rem 0 0; color: var(--muted); }
+.newsletter-form { position: relative; width: 100%; max-width: 34rem; }
+.newsletter-label { display: block; margin-bottom: .6rem; color: var(--muted); font-size: .8rem; letter-spacing: .06em; }
+.newsletter-field { display: flex; gap: .6rem; }
+.newsletter-field input { flex: 1; min-width: 0; padding: .95rem 1.2rem; border: 1px solid rgba(239, 242, 237, .34); border-radius: 999px; background: rgba(239, 242, 237, .05); color: var(--paper); font: inherit; }
+.newsletter-field input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.newsletter-field button { padding: .95rem 1.5rem; border: 0; border-radius: 999px; background: var(--amber); color: var(--ink); font-weight: 700; white-space: nowrap; cursor: pointer; }
+.newsletter-field button:hover, .newsletter-field button:focus-visible { background: var(--paper); }
+.newsletter-field button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.newsletter-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.newsletter-note { margin: .9rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+.newsletter-note a { color: var(--paper); text-underline-offset: .25rem; }
+.about-newsletter .newsletter-form { margin-top: 2rem; }
+.about-copy .newsletter-note { margin: .9rem 0 0; color: var(--muted); font: 400 .82rem/1.6 var(--sans); }
+.newsletter-page { max-width: 44rem; padding-bottom: 8rem; }
+.newsletter-lead { margin: 0 0 2.5rem; color: var(--muted); font-size: 1.15rem; line-height: 1.75; }
+.newsletter-points { display: grid; gap: .9rem; margin: 3.5rem 0 3rem; padding: 2rem 0 0; border-top: 1px solid var(--line); list-style: none; color: var(--muted); }
+.newsletter-points strong { color: var(--paper); font-weight: 600; }
+.newsletter-status .hero-copy a { color: var(--paper); text-underline-offset: .25rem; }
+.newsletter-page .about-links, .newsletter-status .about-links { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; margin: 0; font: 500 1rem/1.4 var(--sans); }
+.newsletter-status .about-links { margin-top: 2.5rem; }
+
+@media (max-width: 820px) {
+  .newsletter { grid-template-columns: 1fr; gap: 2rem; margin-block: 4rem; padding-top: 2.5rem; }
+}
+
+@media (max-width: 520px) {
+  .newsletter-field { flex-direction: column; }
+  .newsletter-field button { width: 100%; }
+  .newsletter-page { padding-bottom: 5rem; }
 }
