@@ -82,6 +82,8 @@
 **Θέμα:** Επιβεβαίωσε την εγγραφή σου στο Synthesis
 **Προεπισκόπηση:** Ένα κλικ και είσαι μέσα.
 
+Έτοιμο HTML για το πρότυπο «Default Template Double opt-in confirmation» του Brevo: [`emails/double-optin-el.html`](emails/double-optin-el.html). Επικολλάται στο Content → Edit → επεξεργαστής κώδικα. Το κουμπί δείχνει στο `{{ doubleoptin }}`, τον σύνδεσμο επιβεβαίωσης του Brevo, και δεν πρέπει να αλλάξει. Αποστολέας: Synthesis <newsletter@synthesisjournal.gr>, reply-to xnidelkos@gmail.com.
+
 > Γεια σου,
 >
 > Ζήτησες να λαμβάνεις το newsletter του Synthesis. Πάτησε το κουμπί για να επιβεβαιώσεις τη διεύθυνσή σου:
