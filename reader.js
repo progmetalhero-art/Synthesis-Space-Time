@@ -6,7 +6,7 @@ const ISSUES = Object.freeze({
 });
 
 const parameters = new URLSearchParams(window.location.search);
-const issueId = Object.hasOwn(ISSUES, parameters.get("issue")) ? parameters.get("issue") : "03";
+const issueId = Object.hasOwn(ISSUES, parameters.get("issue")) ? parameters.get("issue") : "04";
 const issue = ISSUES[issueId];
 const requestedPage = Number(parameters.get("page"));
 let pageNumber = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, issue.pages) : 1;
@@ -42,6 +42,10 @@ const elements = {
 document.title = `${issue.title} · Αναγνωστήριο`;
 elements.title.textContent = issue.title;
 document.querySelector("#issue-link").href = issue.page;
+for (const link of document.querySelectorAll(".reader-issues a")) {
+  if (new URL(link.href).searchParams.get("issue") === issueId) link.setAttribute("aria-current", "page");
+  else link.removeAttribute("aria-current");
+}
 for (const id of ["open-pdf", "download-pdf"]) document.getElementById(id).href = issue.pdf;
 document.querySelector("#download-pdf").download = `synthesis-issue-${issueId}.pdf`;
 elements.number.value = String(pageNumber);

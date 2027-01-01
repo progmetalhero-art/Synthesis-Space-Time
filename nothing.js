@@ -175,6 +175,7 @@ function initOlbers(box) {
   const describe = () => { out.textContent = olbersMessage(Number(range.value), band); };
   const describeLater = debounce(describe);
   range.addEventListener('input', () => { render(); describeLater(); });
+  range.addEventListener('change', () => { render(); describe(); });
   buttons.forEach(button => button.addEventListener('click', () => {
     band = button.dataset.band;
     buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
@@ -202,6 +203,7 @@ function initNight(box) {
   const describe = () => { out.textContent = nightMessage(place.value, Number(day.value)); };
   const describeLater = debounce(describe);
   day.addEventListener('input', () => { render(); describeLater(); });
+  day.addEventListener('change', () => { render(); describe(); });
   place.addEventListener('change', () => { render(); describe(); });
   render();
 }
