@@ -1,6 +1,7 @@
 """Publication and safety checks for the Pages artifact, using only the stdlib."""
 
 import importlib.util
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -162,6 +163,23 @@ class PagesBuildTests(unittest.TestCase):
         self.assertEqual(result, self.source / "_site")
         self.assertEqual((result / "issues/original.pdf").read_bytes(), self.pdf)
         self.assertEqual((self.source / "issues/original.pdf").read_bytes(), self.pdf)
+
+
+
+class NewsletterFormTests(unittest.TestCase):
+    """Every signup form must post to the one real Brevo form, never to a placeholder."""
+
+    def test_signup_forms_post_to_the_configured_brevo_form(self):
+        forms = []
+        for path in sorted(REPOSITORY.glob("*.html")):
+            text = path.read_text(encoding="utf-8")
+            for action in re.findall(r'<form class="newsletter-form" action="([^"]*)"', text):
+                forms.append((path.name, action))
+        self.assertGreaterEqual(len(forms), 7, "expected signup forms on the homepage, about, newsletter and issue pages")
+        for name, action in forms:
+            with self.subTest(page=name):
+                self.assertRegex(action, r"^https://(?:[a-z0-9-]+\.)?sibforms\.com/serve/[A-Za-z0-9_-]+={0,2}$")
+        self.assertEqual(len({action for _, action in forms}), 1, "all signup forms must use the same Brevo form")
 
 
 if __name__ == "__main__":

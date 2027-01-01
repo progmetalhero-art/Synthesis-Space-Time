@@ -26,6 +26,8 @@
 - `index.html` — αρχική σελίδα
 - `issue-01.html` — πρώτο τεύχος
 - `about.html` — ταυτότητα και σκοπός του εγχειρήματος
+- `newsletter.html` — εγγραφή στο newsletter (Brevo· οδηγός ρύθμισης στο `docs/newsletter-brevo.md`)
+- `newsletter.js` — στέλνει τις φόρμες εγγραφής στο Brevo και ανοίγει τη σελίδα επιβεβαίωσης
 - `articles/` — πλήρη άρθρα
 - `styles.css` και `article.css` — οπτικό σύστημα
 - `script.js` — πλοήγηση και αλληλεπιδράσεις
