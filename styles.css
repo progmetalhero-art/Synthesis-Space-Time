@@ -407,6 +407,8 @@ footer .legal-links a:hover, footer .legal-links a[aria-current="page"] { color:
 .newsletter-field button:hover, .newsletter-field button:focus-visible { background: var(--paper); }
 .newsletter-field button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 .newsletter-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.newsletter-message { margin: .7rem 0 0; color: var(--amber); font-size: .88rem; }
+.newsletter-message:empty { display: none; }
 .newsletter-note { margin: .9rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
 .newsletter-note a { color: var(--paper); text-underline-offset: .25rem; }
 .about-newsletter .newsletter-form { margin-top: 2rem; }

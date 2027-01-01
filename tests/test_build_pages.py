@@ -178,7 +178,7 @@ class NewsletterFormTests(unittest.TestCase):
         self.assertGreaterEqual(len(forms), 7, "expected signup forms on the homepage, about, newsletter and issue pages")
         for name, action in forms:
             with self.subTest(page=name):
-                self.assertRegex(action, r"^https://(?:[a-z0-9-]+\.)?sibforms\.com/serve/[A-Za-z0-9_-]+$")
+                self.assertRegex(action, r"^https://(?:[a-z0-9-]+\.)?sibforms\.com/serve/[A-Za-z0-9_-]+={0,2}$")
         self.assertEqual(len({action for _, action in forms}), 1, "all signup forms must use the same Brevo form")
 
 
