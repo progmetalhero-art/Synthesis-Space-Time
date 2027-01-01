@@ -26,14 +26,15 @@ const EDITION = {
   issue: '04',
   editor: 'Χρήστος Νιδέλκος',
   title: 'Τι είναι το «τίποτα»;',
-  version: '1.1',
-  date: '21.12.2026',
+  version: '1.2',
+  date: '27.12.2026',
   place: 'Λάρισα, Δεκέμβριος 2026',
-  site: 'synthesis-space-time.progmetalhero.chatgpt.site',
+  site: 'synthesisjournal.gr',
 };
 
 // One line per PDF version, newest first. Add a line whenever the PDF is rebuilt with changed content.
-const CHANGELOG = `1.1 · ${EDITION.date}: διορθώσεις μετά από στοχευμένο έλεγχο ακρίβειας. Olbers και ακτινοβολία υποβάθρου, `
+const CHANGELOG = `1.2 · ${EDITION.date}: νέα διεύθυνση της web έκδοσης, synthesisjournal.gr. `
+  + '1.1 · 21.12.2026: διορθώσεις μετά από στοχευμένο έλεγχο ακρίβειας. Olbers και ακτινοβολία υποβάθρου, '
   + 'Torricelli και Guericke, πείραμα Lamoreaux και ενέργεια του κενού, Φλωρεντία 1299 και χειρόγραφο Bakhshālī, '
   + 'διάρκειες του έργου του Cage, νέες πηγές. Νέο εξώφυλλο. 1.0 · 20.12.2026: πρώτη έκδοση.';
 
